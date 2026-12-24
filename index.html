@@ -144,7 +144,7 @@ function scene(p,w){const v=words(w),c=w.code,rain=v.includes('raining'),snow=v.
  if(wind)for(let i=0;i<9;i++){const y=120+i*38;s+=`<path class="gust" d="M0 ${y}h190a18 18 0 1 0-18-18" fill="none" stroke="${w.day?'#fff':'#BBD'}" stroke-width="7" stroke-linecap="round" style="animation-duration:${1.6+rnd(1.5)}s;animation-delay:-${rnd(3)}s"/>`}
  s+='</svg>';
  const time=mode==='live'?new Intl.DateTimeFormat('ko-KR',{timeZone:p.tz,hour:'numeric',minute:'2-digit'}).format(new Date()):'연습 날씨';
- $('#scene').innerHTML=s+`<div id="place"><img src="${p.flag}" alt=""><div>${p.city}<small>${mode==='live'?'지금 '+time:time}${w.fixed?' · 고친 날씨':''}</small></div></div><div id="temp" style="color:${tc(w.temp)}">${Math.round(w.temp)||0}°C<small>${deg(w.temp)}</small></div>${camUrl(p)?`<a id="cam" href="${camUrl(p)}" target="weathercam" rel="noopener noreferrer">실시간 카메라 Live Cam</a>`:''}`}
+ $('#scene').innerHTML=s+`<div id="place"><img src="${p.flag}" alt=""><div>${p.city}<small>${mode==='live'?'지금 '+time:time}${w.fixed?' · 고친 날씨':''}</small></div></div><div id="temp" style="color:${tc(w.temp)}">${Math.round(w.temp)||0}°C<small>${deg(w.temp)}</small></div>${camUrl(p)?`<a id="cam" href="${camUrl(p)}" target="_blank" rel="noopener noreferrer">실시간 카메라 Live Cam</a>`:''}`}
 const SK='https://www.skylinewebcams.com/en/webcam/',CAM={
 'Korea':'south-korea/seoul-capital/seoul/seoul','Japan':'japan/prefecture-of-hokkaido/sapporo/sapporo-city','Thailand':'thailand/central-thailand/bangkok/petchaburi-road','Australia':'australia/new-south-wales/sydney/panorama','Canada':'canada/ontario/toronto/panorama','the U.S.':'united-states/new-york/new-york/bryant-park','Hawaii':'united-states/hawaii/honolulu/honolulu','Brazil':'brasil/rio-de-janeiro/rio-de-janeiro/copacabana',
 'the U.K.':'https://www.skylinewebcams.com/webcam/united-kingdom/england/london/london-abbey-road.html','France':'https://www.skylinewebcams.com/webcam/france/ile-de-france/paris/tour-eiffel.html','South Africa':'https://www.skylinewebcams.com/webcam/south-africa/western-cape/cape-town/cape-town.html','New Zealand':'https://www.skylinewebcams.com/webcam/new-zealand/wellington/wellington-city/lyall-bay.html','India':'https://liveworldwebcams.com/new-delhi-webcam-india'};
@@ -182,6 +182,11 @@ function mark(){document.querySelectorAll('.pin').forEach(g=>{const i=+g.dataset
 function toMap(){document.body.classList.remove('show-news');$('#bMap').hidden=true;cur=-1;window.speechSynthesis&&speechSynthesis.cancel()}
 $('#bMap').onclick=toMap;
 $('#bAll').onclick=()=>{all=!all;if(!all)done={};mark();toMap()}; // 가리면 맞힌 나라까지 모두 가림
+// 한 번 연 카메라 탭은 다시 불러오지 않고 그 탭으로 이동 (광고가 다시 나오지 않게)
+const camTabs={};
+$('#scene').addEventListener('click',e=>{const a=e.target.closest('#cam');if(!a)return;e.preventDefault();const h=camTabs[cur];
+ if(h&&!h.closed){h.focus();return}
+ const n=window.open(a.href,'_blank');if(n){try{n.opener=null}catch(_){}camTabs[cur]=n}});
 let picking=false;
 $('#bPick').onclick=()=>{if(picking)return;toMap();let l=PLACES.map((_,i)=>i).filter(i=>!done[i]);if(!l.length)l=PLACES.map((_,i)=>i);picking=true;let n=0;const g=document.querySelectorAll('.pin');
  (function step(){g.forEach(x=>x.classList.remove('pick'));const i=l[Math.floor(rnd(l.length))];g[i].classList.add('pick');if(++n<14)setTimeout(step,70+n*12);else setTimeout(()=>{g[i].classList.remove('pick');picking=false;open_(i)},900)})()};
