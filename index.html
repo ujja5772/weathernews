@@ -49,7 +49,7 @@ main{flex:1;min-height:0;position:relative}
 #script{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.5);min-width:0}
 .line{display:grid;grid-template-columns:calc(var(--u)*7.4) 1fr auto;gap:calc(var(--u)*1.1);align-items:center}
 .who{text-align:center;font-weight:700;font-size:calc(var(--u)*1.35);line-height:1.2;color:#fff;border-radius:14px;padding:.7em .2em}
-.a .who{background:var(--blue)}.c .who{background:var(--red)}.t .who{background:#2F7D43}
+.a .who{background:#2F7D43}.c .who{background:var(--red)}.t .who{background:#2F7D43}
 .who small{display:block;font-weight:400;font-size:.8em}
 .say{background:#fff;border-radius:18px;padding:.4em .7em;font-size:calc(var(--u)*2.9);line-height:1.3;font-weight:700}
 .say small{display:block;font-size:.45em;font-weight:400;color:var(--sub)}
@@ -71,10 +71,10 @@ main{flex:1;min-height:0;position:relative}
 <div id="tip">나라를 골라요. Choose a country!</div>
 <section id="news"><div id="left"><div id="scene"></div><div id="gbar"><div id="goal" role="status"></div><button id="bFix" aria-pressed="false">날씨 고치기 Fix</button></div><div id="chips"></div></div>
 <div id="script">
-<div class="line a"><div class="who">Anchor<small>앵커</small></div><div class="say"><span id="q"></span><small class="ko" id="qk"></small></div><button class="ear" data-l="q" aria-label="앵커 문장 듣기"></button></div>
-<div class="line c"><div class="who">Caster<small>캐스터</small></div><div class="say">It’s <span class="blank" id="ans">?</span>.<small class="ko" id="ak"></small></div><button class="ear" data-l="a" aria-label="캐스터 문장 듣기"></button></div>
-<div class="line c more"><div class="who">Caster<small>캐스터</small></div><div class="say"><span id="m1"></span><small class="ko" id="m1k"></small></div><button class="ear" data-l="m1" aria-label="캐스터 마지막 문장 듣기"></button></div>
-<div class="line t more"><div class="who">Everyone<small>다 같이</small></div><div class="say"><span id="m2"></span><small class="ko" id="m2k"></small></div><button class="ear" data-l="m2" aria-label="다 같이 문장 듣기"></button></div>
+<div class="line a"><div class="who">Everyone<small>반 전체</small></div><div class="say"><span id="q"></span><small class="ko" id="qk"></small></div><button class="ear" data-l="q" aria-label="반 전체 질문 듣기"></button></div>
+<div class="line c"><div class="who">Reporter<small>기자</small></div><div class="say">It’s <span class="blank" id="ans">?</span>.<small class="ko" id="ak"></small></div><button class="ear" data-l="a" aria-label="기자 문장 듣기"></button></div>
+<div class="line c more"><div class="who">Reporter<small>기자</small></div><div class="say"><span id="m1"></span><small class="ko" id="m1k"></small></div><button class="ear" data-l="m1" aria-label="기자 마지막 문장 듣기"></button></div>
+<div class="line t more"><div class="who">Everyone<small>반 전체</small></div><div class="say"><span id="m2"></span><small class="ko" id="m2k"></small></div><button class="ear" data-l="m2" aria-label="반 전체 대답 듣기"></button></div>
 <div id="msg" role="status"></div></div></section></main>
 <script>
 const cloud=(c='#fff',s='#7FA3BF',y=0)=>`<path transform="translate(0 ${y})" d="M27 68a17 17 0 0 1 1-34 23 23 0 0 1 44-3 19 19 0 0 1 3 37z" fill="${c}" stroke="${s}" stroke-width="4" stroke-linejoin="round"/>`;
@@ -181,7 +181,7 @@ function mark(){document.querySelectorAll('.pin').forEach(g=>{const i=+g.dataset
  const n=Object.keys(done).length;$('#tip').innerHTML=all?`<span class="lg">${icon('hot')}<b style="color:#C42D12">28°C 이상 hot</b>${icon('cold')}<b style="color:#1463B8">5°C 이하 cold</b></span>`:n?`${n}개 나라의 날씨를 알아냈어요! ${n} / ${PLACES.length}`:'나라를 골라요. Choose a country!'}
 function toMap(){document.body.classList.remove('show-news');$('#bMap').hidden=true;cur=-1;window.speechSynthesis&&speechSynthesis.cancel()}
 $('#bMap').onclick=toMap;
-$('#bAll').onclick=()=>{all=!all;mark();if(all)toMap()};
+$('#bAll').onclick=()=>{all=!all;if(!all)done={};mark();toMap()}; // 가리면 맞힌 나라까지 모두 가림
 let picking=false;
 $('#bPick').onclick=()=>{if(picking)return;toMap();let l=PLACES.map((_,i)=>i).filter(i=>!done[i]);if(!l.length)l=PLACES.map((_,i)=>i);picking=true;let n=0;const g=document.querySelectorAll('.pin');
  (function step(){g.forEach(x=>x.classList.remove('pick'));const i=l[Math.floor(rnd(l.length))];g[i].classList.add('pick');if(++n<14)setTimeout(step,70+n*12);else setTimeout(()=>{g[i].classList.remove('pick');picking=false;open_(i)},900)})()};
